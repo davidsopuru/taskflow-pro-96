@@ -56,10 +56,15 @@ export const WorkspaceForm = ({ isOpen, onClose, workspace }: WorkspaceFormProps
   }, [workspace, form]);
 
   const onSubmit = (data: WorkspaceFormData) => {
+    const workspaceData = {
+      name: data.name,
+      description: data.description || undefined
+    };
+
     if (isEditing) {
-      updateWorkspace({ id: workspace.id, name: data.name, description: data.description });
+      updateWorkspace({ id: workspace.id, ...workspaceData });
     } else {
-      createWorkspace(data);
+      createWorkspace(workspaceData);
     }
     onClose();
   };
