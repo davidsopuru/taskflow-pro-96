@@ -11,6 +11,11 @@ import { AuthPage } from "@/components/auth/AuthPage";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { Dashboard } from "@/pages/Dashboard";
+import { Workspaces } from "@/pages/Workspaces";
+import { Calendar } from "@/pages/Calendar";
+import { Analytics } from "@/pages/Analytics";
+import { Team } from "@/pages/Team";
+import { Settings } from "@/pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,6 +48,11 @@ const AppContent = () => {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/tasks" element={<Dashboard />} />
+              <Route path="/workspaces" element={<Workspaces />} />
+              <Route path="/calendar" element={<Calendar />} />
+              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="/settings" element={<Settings />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
