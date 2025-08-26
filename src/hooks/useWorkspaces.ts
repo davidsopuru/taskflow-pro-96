@@ -13,8 +13,7 @@ export const useWorkspaces = () => {
         .from('workspaces')
         .select(`
           *,
-          workspace_members(role),
-          created_by_profile:profiles!workspaces_created_by_fkey(full_name)
+          workspace_members(role)
         `)
         .order('created_at', { ascending: false });
       
