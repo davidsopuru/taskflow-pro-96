@@ -11,11 +11,7 @@ export const useTasks = (workspaceId?: string) => {
     queryFn: async () => {
       let query = supabase
         .from('tasks')
-        .select(`
-          *,
-          created_by_profile:profiles!tasks_created_by_fkey(full_name, email),
-          assigned_to_profile:profiles!tasks_assigned_to_fkey(full_name, email)
-        `)
+        .select('*')
         .is('archived_at', null)
         .order('created_at', { ascending: false });
 
