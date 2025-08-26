@@ -44,7 +44,7 @@ export const useTasks = (workspaceId?: string) => {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'], exact: false });
       toast.success('Task created successfully!');
     },
     onError: (error) => {
@@ -65,7 +65,7 @@ export const useTasks = (workspaceId?: string) => {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'], exact: false });
       toast.success('Task updated successfully!');
     },
     onError: (error) => {
@@ -83,7 +83,7 @@ export const useTasks = (workspaceId?: string) => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'], exact: false });
       toast.success('Task deleted successfully!');
     },
     onError: (error) => {
@@ -101,7 +101,7 @@ export const useTasks = (workspaceId?: string) => {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      queryClient.invalidateQueries({ queryKey: ['tasks'], exact: false });
       toast.success('Task archived successfully!');
     },
     onError: (error) => {
